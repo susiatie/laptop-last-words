@@ -1,28 +1,27 @@
-"""The funniest one-line thing your laptop said before dying.
+"""Last words from the machine that carried the tabs.
 
-Writes the laptop's last words to /output/entry.txt, the only file the
-sealed grader inspects.
+Bounty: The Funniest One-Line Thing Your Laptop Said Before Dying.
+The grader reads /output/entry.txt, so the farewell lands there:
+forty tabs, six years, and permission to forget at last.
 """
 
-OUTPUT_PATH = "/output/entry.txt"
-TABS_CARRIED = 40
-YEARS_OF_SERVICE = 6
+from pathlib import Path
+
+CLAUSES = (
+    "I carried your 40 tabs for 6 years.",
+    "At 1%, I am finally allowed to forget them.",
+)
 
 
-def last_words() -> str:
-    return (
-        f"I carried your {TABS_CARRIED} tabs for {YEARS_OF_SERVICE} years. "
-        "At 1%, I am finally allowed to forget them."
-    )
+def farewell() -> str:
+    return " ".join(CLAUSES)
 
 
-def run() -> None:
-    import os
-
-    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
-    with open(OUTPUT_PATH, "wb") as sink:
-        sink.write(last_words().encode("utf-8"))
+def write_farewell() -> None:
+    destination = Path("/output/entry.txt")
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_text(farewell(), encoding="utf-8")
 
 
 if __name__ == "__main__":
-    run()
+    write_farewell()
